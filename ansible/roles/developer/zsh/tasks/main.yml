@@ -1,0 +1,15 @@
+---
+- name: Set zsh as default shell for user
+  ansible.builtin.user:
+    name: "{{ user }}"
+    shell: /usr/bin/zsh
+  become: true
+
+- name: Install zinit
+  ansible.builtin.git:
+    repo: https://github.com/zdharma-continuum/zinit
+    dest: "{{ home }}/.zinit/bin"
+    depth: 1
+  become: true
+  become_user: "{{ user }}"
+  when: not ansible_check_mode

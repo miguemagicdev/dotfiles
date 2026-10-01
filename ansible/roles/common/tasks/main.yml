@@ -1,0 +1,35 @@
+---
+- name: Update package cache
+  ansible.builtin.package:
+    update_cache: true
+
+- name: Install base packages
+  ansible.builtin.package:
+    name:
+      - git
+      - curl
+      - wget
+      - htop
+      - ifstat
+      - tree
+      - vim
+      - nano
+      - ripgrep
+      - fzf
+      - zsh
+      - fd-find
+      - bat
+      - eza
+      - unzip
+      - zip
+      - tar
+      - xz-utils
+      - make
+      - gcc
+      - g++
+      - build-essential
+      - openssl
+      - libssl-dev
+      - pkg-config
+      - jq
+    state: present

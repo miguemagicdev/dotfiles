@@ -1,0 +1,6 @@
+---
+# --------------------------------
+# Android SDK Variables
+# --------------------------------
+android_sdk_root: "{{ home }}/Android/Sdk"
+android_cmdline_tools_version: "latest"

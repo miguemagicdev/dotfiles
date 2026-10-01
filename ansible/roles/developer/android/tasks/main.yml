@@ -1,0 +1,37 @@
+---
+- name: Create Android SDK directory
+  ansible.builtin.file:
+    path: "{{ android_sdk_root }}"
+    state: directory
+    owner: "{{ user }}"
+    group: "{{ user }}"
+    mode: "0755"
+  become: true
+
+- name: Install Android command line tools
+  ansible.builtin.get_url:
+    url: "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip"
+    dest: "/tmp/android-cmdline-tools.zip"
+  become: true
+  become_user: "{{ user }}"
+  when: not ansible_check_mode
+
+- name: Unzip Android command line tools
+  ansible.builtin.unarchive:
+    src: "/tmp/android-cmdline-tools.zip"
+    dest: "/tmp/android-cmdline-tools"
+    remote_src: true
+  become: true
+  become_user: "{{ user }}"
+  when: not ansible_check_mode
+
+- name: Move Android command line tools to SDK
+  ansible.builtin.copy:
+    src: "/tmp/android-cmdline-tools/cmdline-tools/"
+    dest: "{{ android_sdk_root }}/cmdline-tools/latest/"
+    remote_src: true
+    owner: "{{ user }}"
+    group: "{{ user }}"
+  become: true
+  become_user: "{{ user }}"
+  when: not ansible_check_mode

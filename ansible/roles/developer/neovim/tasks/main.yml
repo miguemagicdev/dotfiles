@@ -1,0 +1,7 @@
+---
+- name: Install Neovim dependencies
+  ansible.builtin.package:
+    name:
+      - neovim
+    state: present
+  become: true

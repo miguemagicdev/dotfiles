@@ -1,0 +1,25 @@
+---
+- name: Install SDKMAN
+  ansible.builtin.include_role:
+    name: gantsign.sdkman
+  vars:
+    sdkman_users:
+      - "{{ user }}"
+
+- name: Install Java, Kotlin and Gradle
+  ansible.builtin.include_role:
+    name: gantsign.sdkman_init
+  vars:
+    users:
+      - username: "{{ user }}"
+        sdkman_install:
+          - candidate: java
+            version: "{{ openjdk_version }}"
+          - candidate: kotlin
+            version: "{{ kotlin_version }}"
+          - candidate: gradle
+            version: "{{ gradle_version }}"
+        sdkman_default:
+          java: "{{ openjdk_version }}"
+          kotlin: "{{ kotlin_version }}"
+          gradle: "{{ gradle_version }}"

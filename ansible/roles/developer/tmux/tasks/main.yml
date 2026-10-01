@@ -1,0 +1,16 @@
+---
+- name: Install tmux
+  ansible.builtin.package:
+    name:
+      - tmux
+    state: present
+  become: true
+
+- name: Install TPM (Tmux Plugin Manager)
+  ansible.builtin.git:
+    repo: https://github.com/tmux-plugins/tpm
+    dest: "{{ home }}/.tmux/plugins/tpm"
+    depth: 1
+  become: true
+  become_user: "{{ user }}"
+  when: not ansible_check_mode

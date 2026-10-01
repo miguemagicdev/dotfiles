@@ -1,0 +1,16 @@
+---
+- name: Install Rust toolchain via rustup
+  ansible.builtin.shell: |
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs -sSf | sh -s -- -y --default-toolchain {{ rust_toolchain }} --profile default
+  args:
+    creates: "{{ home }}/.cargo/bin/rustc"
+  become: true
+  become_user: "{{ user }}"
+  when: not ansible_check_mode
+
+- name: Install common Cargo tools
+  ansible.builtin.shell: |
+    . "{{ home }}/.cargo/env" && cargo install fd-find bat eza
+  become: true
+  become_user: "{{ user }}"
+  when: not ansible_check_mode

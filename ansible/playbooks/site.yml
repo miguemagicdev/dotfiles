@@ -1,0 +1,15 @@
+---
+- name: Site-wide configuration
+  hosts: all
+  gather_facts: true
+
+  roles:
+    - common
+    - developer/git
+    - developer/zsh
+    - developer/tmux
+    - developer/neovim
+    - developer/java
+    - developer/node
+    - developer/rust
+    - developer/android

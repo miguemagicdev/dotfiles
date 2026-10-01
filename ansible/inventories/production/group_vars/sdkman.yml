@@ -1,0 +1,16 @@
+---
+# --------------------------------
+# SDKMAN Variables
+# --------------------------------
+
+# User for SDKMAN
+sdkman_user: "{{ user }}"
+
+# OpenJDK to use
+openjdk_version: "25.0.4-sem" # IBM Semeru OpenJDK
+
+# Kotlin version to use
+kotlin_version: "2.4.10"
+
+# Gradle version to use
+gradle_version: "9.7.0"

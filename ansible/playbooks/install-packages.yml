@@ -1,0 +1,22 @@
+---
+- name: Install packages and configure the system
+  hosts: localhost
+  connection: local
+  become: true
+  gather_facts: true
+
+  pre_tasks:
+    - name: Ensure sudo is available
+      ansible.builtin.debug:
+        msg: "Running with sudo privileges."
+
+  roles:
+    - common
+    - developer/git
+    - developer/zsh
+    - developer/tmux
+    - developer/neovim
+    - developer/java
+    - developer/node
+    - developer/rust
+    - developer/android
