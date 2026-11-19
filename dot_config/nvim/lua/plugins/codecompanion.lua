@@ -53,6 +53,16 @@ return {
             full_height = true,
             position = "right",
           },
+          show_reasoning = false,
+          fold_reasoning = false,
+          show_settings = false,
+          fold_context = true,
+          show_header_separator = false,
+          stream_interval = 50,
+          input = {
+            layout = "split",
+            height = 8,
+          },
         },
       },
       prompt_library = {
