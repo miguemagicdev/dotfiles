@@ -12,11 +12,9 @@ return {
       interactions = {
         chat = {
           adapter = "opencode",
-          model = "deepseek/deepseek-v4-pro",
         },
         inline = {
           adapter = "opencode",
-          model = "deepseek/deepseek-v4-pro",
         },
         cli = {
           agent = "opencode",
@@ -54,6 +52,16 @@ return {
             width = 0.35,
             full_height = true,
             position = "right",
+          },
+          show_reasoning = false,
+          fold_reasoning = false,
+          show_settings = false,
+          fold_context = true,
+          show_header_separator = false,
+          stream_interval = 50,
+          input = {
+            layout = "split",
+            height = 8,
           },
         },
       },
