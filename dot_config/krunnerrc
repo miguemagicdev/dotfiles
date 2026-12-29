@@ -1,0 +1,7 @@
+[Plugins]
+baloosearchEnabled=false
+krunner_powerdevilEnabled=false
+krunner_sessionsEnabled=false
+
+[Plugins][Favorites]
+plugins=krunner_sessions,krunner_powerdevil,krunner_services,krunner_systemsettings

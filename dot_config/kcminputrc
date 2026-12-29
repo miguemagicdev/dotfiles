@@ -1,0 +1,9 @@
+[Keyboard]
+RepeatDelay=300
+
+[Libinput][1133][49970][Logitech Gaming Mouse G502 Keyboard]
+ScrollFactor=0.5
+
+[Libinput][2][7][SynPS/2 Synaptics TouchPad]
+DisableWhileTyping=false
+ScrollMethod=2
