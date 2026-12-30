@@ -1,0 +1,3 @@
+[General]
+Certificate=/home/migue/.local/share/krdpserver/krdp.crt
+CertificateKey=/home/migue/.local/share/krdpserver/krdp.key

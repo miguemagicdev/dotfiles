@@ -1,0 +1,5 @@
+[FlatpakSources]
+Sources=flathub,fedora-testing,fedora
+
+[Software]
+UseOfflineUpdates=false
