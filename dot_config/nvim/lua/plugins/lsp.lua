@@ -14,7 +14,8 @@ return {
 
             -- SchemaStore maps every `cluster.yaml`/`cluster.yml` to the RKE
             -- cluster schema, which rejects normal Kubernetes fields.
-            local rke_schema = "https://raw.githubusercontent.com/dcermak/vscode-rke-cluster-config/main/schemas/cluster.yml.json"
+            local rke_schema =
+              "https://raw.githubusercontent.com/dcermak/vscode-rke-cluster-config/main/schemas/cluster.yml.json"
             schemas[rke_schema] = nil
 
             -- Validate Kubernetes manifests, including CRDs from the CRD catalog.
@@ -62,6 +63,16 @@ return {
       format_on_save = {
         lsp_fallback = true,
       },
+    },
+  },
+  {
+    "mason-org/mason-lspconfig.nvim",
+    dependencies = {
+      { "mason-org/mason.nvim", opts = {} },
+      "neovim/nvim-lspconfig",
+    },
+    opts = {
+      ensure_installed = { "slint_lsp" },
     },
   },
 }
